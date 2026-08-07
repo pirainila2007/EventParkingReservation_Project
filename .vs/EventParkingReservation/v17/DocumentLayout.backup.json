@@ -1,0 +1,771 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\controllers\\eventcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:controllers\\eventcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\event\\createeventdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\event\\createeventdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\repositories\\implementations\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:repositories\\implementations\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\controllers\\venuecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:controllers\\venuecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\validators\\venuevalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:validators\\venuevalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\venue\\createvenuedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\venue\\createvenuedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\category\\createcategorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\category\\createcategorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\auth\\loginresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\auth\\loginresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\helpers\\jwttokengenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:helpers\\jwttokengenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\repositories\\implementations\\authrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:repositories\\implementations\\authrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\event\\eventdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\event\\eventdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\services\\implementations\\eventservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:services\\implementations\\eventservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\validators\\categoryvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:validators\\categoryvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\validators\\bookingvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:validators\\bookingvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\validators\\eventvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:validators\\eventvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\services\\implementations\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:services\\implementations\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\migrations\\20260806054617_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:migrations\\20260806054617_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\migrations\\20260807070736_updatebookingtables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:migrations\\20260807070736_updatebookingtables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\migrations\\20260806072858_addcustomerrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:migrations\\20260806072858_addcustomerrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\validators\\customervalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:validators\\customervalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\services\\implementations\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:services\\implementations\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\booking\\createbookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\booking\\createbookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\payment\\receiptdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\payment\\receiptdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\helpers\\emailhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:helpers\\emailhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\helpers\\bookingnumbergenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:helpers\\bookingnumbergenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\helpers\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:helpers\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\services\\interfaces\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:services\\interfaces\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\configuration\\swaggerconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:configuration\\swaggerconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\validators\\paymentvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:validators\\paymentvalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\payment\\paymentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\payment\\paymentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\booking\\bookingresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\booking\\bookingresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\bookingseat\\bookingseatresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\bookingseat\\bookingseatresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\parking\\createparkingslotdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\parking\\createparkingslotdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\bookingseat\\createbookingseatdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\bookingseat\\createbookingseatdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\dtos\\booking\\updatebookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:dtos\\booking\\updatebookingdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|z:\\ut011527\\eventparkingreservation\\eventparkingreservation\\migrations\\20260807093953_updatecreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A77A12-0E2E-44F1-BA39-63A7DDF27BD6}|EventParkingReservation.csproj|solutionrelative:migrations\\20260807093953_updatecreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CategoryRepository.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Repositories\\Implementations\\CategoryRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\Implementations\\CategoryRepository.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Repositories\\Implementations\\CategoryRepository.cs",
+              "RelativeToolTip": "Repositories\\Implementations\\CategoryRepository.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAQwIoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T11:04:15.892Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "VenueValidator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\VenueValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\VenueValidator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\VenueValidator.cs",
+              "RelativeToolTip": "Validators\\VenueValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:53:42.387Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VenueController.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\VenueController.cs",
+              "RelativeDocumentMoniker": "Controllers\\VenueController.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\VenueController.cs",
+              "RelativeToolTip": "Controllers\\VenueController.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAUwIsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:52:16.43Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CreateVenueDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Venue\\CreateVenueDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Venue\\CreateVenueDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Venue\\CreateVenueDto.cs",
+              "RelativeToolTip": "DTOs\\Venue\\CreateVenueDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:52:09.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CategoryController.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\CategoryController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CategoryController.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\CategoryController.cs",
+              "RelativeToolTip": "Controllers\\CategoryController.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAwwFkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:47:17.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CreateCategoryDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Category\\CreateCategoryDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Category\\CreateCategoryDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Category\\CreateCategoryDto.cs",
+              "RelativeToolTip": "DTOs\\Category\\CreateCategoryDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:46:41.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "LoginResponseDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Auth\\LoginResponseDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Auth\\LoginResponseDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Auth\\LoginResponseDto.cs",
+              "RelativeToolTip": "DTOs\\Auth\\LoginResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:42:10.85Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "EventValidator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\EventValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\EventValidator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\EventValidator.cs",
+              "RelativeToolTip": "Validators\\EventValidator.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:30:27.381Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EventController.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\EventController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EventController.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\EventController.cs*",
+              "RelativeToolTip": "Controllers\\EventController.cs*",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAswFMAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:29:58.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "EventService.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Implementations\\EventService.cs",
+              "RelativeDocumentMoniker": "Services\\Implementations\\EventService.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Implementations\\EventService.cs",
+              "RelativeToolTip": "Services\\Implementations\\EventService.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:29:40.876Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EventDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Event\\EventDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Event\\EventDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Event\\EventDto.cs",
+              "RelativeToolTip": "DTOs\\Event\\EventDto.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:27:37.706Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AuthRepository.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Repositories\\Implementations\\AuthRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\Implementations\\AuthRepository.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Repositories\\Implementations\\AuthRepository.cs",
+              "RelativeToolTip": "Repositories\\Implementations\\AuthRepository.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAwwBYAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:17:00.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ApplicationDbContextModelSnapshot.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:13:26.811Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAUwKEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:26:47.069Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "JwtTokenGenerator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\JwtTokenGenerator.cs",
+              "RelativeDocumentMoniker": "Helpers\\JwtTokenGenerator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\JwtTokenGenerator.cs",
+              "RelativeToolTip": "Helpers\\JwtTokenGenerator.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAUwGIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:52:27.184Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CategoryValidator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\CategoryValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\CategoryValidator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\CategoryValidator.cs",
+              "RelativeToolTip": "Validators\\CategoryValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:30:39.063Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CreateEventDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Event\\CreateEventDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Event\\CreateEventDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Event\\CreateEventDto.cs*",
+              "RelativeToolTip": "DTOs\\Event\\CreateEventDto.cs*",
+              "ViewState": "AgIAAA4AAAAAAAAAAAA5wCgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:37:19.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:11:39.773Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "BookingValidator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\BookingValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\BookingValidator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\BookingValidator.cs",
+              "RelativeToolTip": "Validators\\BookingValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T04:58:55.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "20260806054617_InitialCreate.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260806054617_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260806054617_InitialCreate.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260806054617_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260806054617_InitialCreate.cs",
+              "ViewState": "AgIAAGsBAAAAAAAAAAAcwJABAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:13:10.18Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:10:20.818Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CustomerValidator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\CustomerValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\CustomerValidator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\CustomerValidator.cs",
+              "RelativeToolTip": "Validators\\CustomerValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:09:56.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "Data\\DbInitializer.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "Data\\DbInitializer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T07:22:23.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "Models\\Customer.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Models\\Customer.cs",
+              "RelativeToolTip": "Models\\Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T07:25:01.976Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Implementations\\AuthService.cs",
+              "RelativeDocumentMoniker": "Services\\Implementations\\AuthService.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Implementations\\AuthService.cs",
+              "RelativeToolTip": "Services\\Implementations\\AuthService.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAowFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T07:19:26.085Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "BookingNumberGenerator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\BookingNumberGenerator.cs",
+              "RelativeDocumentMoniker": "Helpers\\BookingNumberGenerator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\BookingNumberGenerator.cs",
+              "RelativeToolTip": "Helpers\\BookingNumberGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:52:46.082Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Models\\Booking.cs",
+              "RelativeDocumentMoniker": "Models\\Booking.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Models\\Booking.cs",
+              "RelativeToolTip": "Models\\Booking.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAmwD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:38:35.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "20260806072858_AddCustomerRole.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260806072858_AddCustomerRole.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260806072858_AddCustomerRole.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260806072858_AddCustomerRole.cs",
+              "RelativeToolTip": "Migrations\\20260806072858_AddCustomerRole.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T07:28:58.82Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "20260807070736_UpdateBookingTables.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260807070736_UpdateBookingTables.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260807070736_UpdateBookingTables.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260807070736_UpdateBookingTables.cs",
+              "RelativeToolTip": "Migrations\\20260807070736_UpdateBookingTables.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:07:37.018Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "CreateBookingDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Booking\\CreateBookingDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Booking\\CreateBookingDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Booking\\CreateBookingDto.cs",
+              "RelativeToolTip": "DTOs\\Booking\\CreateBookingDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:37:21.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "BookingService.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Implementations\\BookingService.cs",
+              "RelativeDocumentMoniker": "Services\\Implementations\\BookingService.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Implementations\\BookingService.cs",
+              "RelativeToolTip": "Services\\Implementations\\BookingService.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAA6wH8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T05:26:14.028Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ReceiptDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Payment\\ReceiptDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Payment\\ReceiptDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Payment\\ReceiptDto.cs",
+              "RelativeToolTip": "DTOs\\Payment\\ReceiptDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T08:59:17.675Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "20260807093953_UpdateCreate.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260807093953_UpdateCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260807093953_UpdateCreate.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Migrations\\20260807093953_UpdateCreate.cs",
+              "RelativeToolTip": "Migrations\\20260807093953_UpdateCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T09:39:53.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "EmailHelper.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\EmailHelper.cs",
+              "RelativeDocumentMoniker": "Helpers\\EmailHelper.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\EmailHelper.cs",
+              "RelativeToolTip": "Helpers\\EmailHelper.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAqwFIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:52:53.515Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "Helpers\\PasswordHasher.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Helpers\\PasswordHasher.cs",
+              "RelativeToolTip": "Helpers\\PasswordHasher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:52:04.577Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "SwaggerConfig.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Configuration\\SwaggerConfig.cs",
+              "RelativeDocumentMoniker": "Configuration\\SwaggerConfig.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Configuration\\SwaggerConfig.cs",
+              "RelativeToolTip": "Configuration\\SwaggerConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T07:15:40.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "IBookingService.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Interfaces\\IBookingService.cs",
+              "RelativeDocumentMoniker": "Services\\Interfaces\\IBookingService.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Services\\Interfaces\\IBookingService.cs",
+              "RelativeToolTip": "Services\\Interfaces\\IBookingService.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T05:25:57.651Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "PaymentValidator.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\PaymentValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\PaymentValidator.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Validators\\PaymentValidator.cs",
+              "RelativeToolTip": "Validators\\PaymentValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T05:03:16.292Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BookingController.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "Controllers\\BookingController.cs",
+              "ViewState": "AgIAAPEAAAAAAAAAAAAqwBgBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-06T07:34:20.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "PaymentDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Payment\\PaymentDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Payment\\PaymentDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Payment\\PaymentDto.cs",
+              "RelativeToolTip": "DTOs\\Payment\\PaymentDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:43:46.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "BookingResponseDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Booking\\BookingResponseDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Booking\\BookingResponseDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Booking\\BookingResponseDto.cs",
+              "RelativeToolTip": "DTOs\\Booking\\BookingResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:41:11.155Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "BookingSeatResponseDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\BookingSeat\\BookingSeatResponseDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\BookingSeat\\BookingSeatResponseDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\BookingSeat\\BookingSeatResponseDto.cs",
+              "RelativeToolTip": "DTOs\\BookingSeat\\BookingSeatResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:42:51.174Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "CreateParkingSlotDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Parking\\CreateParkingSlotDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Parking\\CreateParkingSlotDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Parking\\CreateParkingSlotDto.cs",
+              "RelativeToolTip": "DTOs\\Parking\\CreateParkingSlotDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:43:13.186Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "CreateBookingSeatDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\BookingSeat\\CreateBookingSeatDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\BookingSeat\\CreateBookingSeatDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\BookingSeat\\CreateBookingSeatDto.cs",
+              "RelativeToolTip": "DTOs\\BookingSeat\\CreateBookingSeatDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:42:39.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "UpdateBookingDto.cs",
+              "DocumentMoniker": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Booking\\UpdateBookingDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\Booking\\UpdateBookingDto.cs",
+              "ToolTip": "Z:\\UT011527\\EventParkingReservation\\EventParkingReservation\\DTOs\\Booking\\UpdateBookingDto.cs",
+              "RelativeToolTip": "DTOs\\Booking\\UpdateBookingDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T03:40:47.879Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
