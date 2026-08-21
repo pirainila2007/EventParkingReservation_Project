@@ -1,21 +1,20 @@
-﻿using Microsoft.EntityFrameworkCore;
-using EventParkingReservation.Models;
+﻿using EventParkingReservation.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventParkingReservation.Data
 {
     public class ApplicationDbContext : DbContext
     {
-
         public ApplicationDbContext(
             DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
-
         }
 
 
-
-        // Tables
+        // =====================================================
+        // TABLES
+        // =====================================================
 
         public DbSet<Customer> Customers { get; set; }
 
@@ -40,16 +39,88 @@ namespace EventParkingReservation.Data
         public DbSet<Notification> Notifications { get; set; }
 
 
-
         protected override void OnModelCreating(
             ModelBuilder modelBuilder)
         {
-
             base.OnModelCreating(modelBuilder);
 
 
+            // =====================================================
+            // PRIMARY KEYS
+            // =====================================================
 
-            // Event - Venue
+            modelBuilder.Entity<Customer>()
+                .HasKey(c => c.CustomerId);
+
+            modelBuilder.Entity<Venue>()
+                .HasKey(v => v.VenueId);
+
+            modelBuilder.Entity<EventCategory>()
+                .HasKey(c => c.CategoryId);
+
+            modelBuilder.Entity<Event>()
+                .HasKey(e => e.EventId);
+
+            modelBuilder.Entity<Seat>()
+                .HasKey(s => s.SeatId);
+
+            modelBuilder.Entity<Booking>()
+                .HasKey(b => b.BookingId);
+
+            modelBuilder.Entity<BookingSeat>()
+                .HasKey(bs => bs.BookingSeatId);
+
+            modelBuilder.Entity<ParkingSlot>()
+                .HasKey(ps => ps.ParkingSlotId);
+
+            modelBuilder.Entity<ParkingReservation>()
+                .HasKey(pr => pr.ParkingReservationId);
+
+            modelBuilder.Entity<Payment>()
+                .HasKey(p => p.PaymentId);
+
+            modelBuilder.Entity<Notification>()
+                .HasKey(n => n.NotificationId);
+
+
+            // =====================================================
+            // DECIMAL PRECISION
+            // Removes EF Core decimal warnings
+            // =====================================================
+
+            modelBuilder.Entity<Booking>()
+                .Property(b => b.TotalAmount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<BookingSeat>()
+                .Property(bs => bs.SeatPrice)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Event>()
+                .Property(e => e.TicketPrice)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Event>()
+                .Property(e => e.ParkingFee)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ParkingSlot>()
+                .Property(ps => ps.Fee)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Payment>()
+                .Property(p => p.Amount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Seat>()
+                .Property(s => s.Price)
+                .HasPrecision(18, 2);
+
+
+            // =====================================================
+            // EVENT -> VENUE
+            // =====================================================
+
             modelBuilder.Entity<Event>()
                 .HasOne(e => e.Venue)
                 .WithMany(v => v.Events)
@@ -57,8 +128,10 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
+            // =====================================================
+            // EVENT -> CATEGORY
+            // =====================================================
 
-            // Event - Category
             modelBuilder.Entity<Event>()
                 .HasOne(e => e.Category)
                 .WithMany(c => c.Events)
@@ -66,8 +139,10 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
+            // =====================================================
+            // EVENT -> SEATS
+            // =====================================================
 
-            // Event - Seat
             modelBuilder.Entity<Seat>()
                 .HasOne(s => s.Event)
                 .WithMany(e => e.Seats)
@@ -75,8 +150,10 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // CUSTOMER -> BOOKINGS
+            // =====================================================
 
-            // Customer - Booking
             modelBuilder.Entity<Booking>()
                 .HasOne(b => b.Customer)
                 .WithMany(c => c.Bookings)
@@ -84,8 +161,10 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // EVENT -> BOOKINGS
+            // =====================================================
 
-            // Event - Booking
             modelBuilder.Entity<Booking>()
                 .HasOne(b => b.Event)
                 .WithMany(e => e.Bookings)
@@ -93,8 +172,10 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
+            // =====================================================
+            // BOOKING -> BOOKING SEATS
+            // =====================================================
 
-            // Booking - BookingSeat
             modelBuilder.Entity<BookingSeat>()
                 .HasOne(bs => bs.Booking)
                 .WithMany(b => b.BookingSeats)
@@ -102,8 +183,10 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // SEAT -> BOOKING SEATS
+            // =====================================================
 
-            // Seat - BookingSeat
             modelBuilder.Entity<BookingSeat>()
                 .HasOne(bs => bs.Seat)
                 .WithMany(s => s.BookingSeats)
@@ -111,26 +194,33 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
+            // =====================================================
+            // EVENT -> PARKING SLOTS
+            // =====================================================
 
-            // Event - ParkingSlot
             modelBuilder.Entity<ParkingSlot>()
-                .HasOne(p => p.Event)
+                .HasOne(ps => ps.Event)
                 .WithMany(e => e.ParkingSlots)
-                .HasForeignKey(p => p.EventId)
+                .HasForeignKey(ps => ps.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // BOOKING -> PARKING RESERVATION
+            // =====================================================
 
-            // Booking - ParkingReservation
             modelBuilder.Entity<ParkingReservation>()
                 .HasOne(pr => pr.Booking)
                 .WithOne(b => b.ParkingReservation)
-                .HasForeignKey<ParkingReservation>(pr => pr.BookingId)
+                .HasForeignKey<ParkingReservation>(
+                    pr => pr.BookingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // PARKING SLOT -> PARKING RESERVATIONS
+            // =====================================================
 
-            // ParkingSlot - ParkingReservation
             modelBuilder.Entity<ParkingReservation>()
                 .HasOne(pr => pr.ParkingSlot)
                 .WithMany(ps => ps.ParkingReservations)
@@ -138,17 +228,22 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
 
+            // =====================================================
+            // BOOKING -> PAYMENT
+            // =====================================================
 
-            // Booking - Payment
             modelBuilder.Entity<Payment>()
                 .HasOne(p => p.Booking)
                 .WithOne(b => b.Payment)
-                .HasForeignKey<Payment>(p => p.BookingId)
+                .HasForeignKey<Payment>(
+                    p => p.BookingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // CUSTOMER -> NOTIFICATIONS
+            // =====================================================
 
-            // Customer - Notification
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.Customer)
                 .WithMany(c => c.Notifications)
@@ -156,19 +251,22 @@ namespace EventParkingReservation.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
 
+            // =====================================================
+            // UNIQUE CUSTOMER EMAIL
+            // =====================================================
 
-            // Customer email must be unique (BRD Module 1 business rule)
             modelBuilder.Entity<Customer>()
                 .HasIndex(c => c.Email)
                 .IsUnique();
 
 
+            // =====================================================
+            // UNIQUE BOOKING NUMBER
+            // =====================================================
 
-            // Booking number must be unique
             modelBuilder.Entity<Booking>()
                 .HasIndex(b => b.BookingNumber)
                 .IsUnique();
-
         }
     }
 }

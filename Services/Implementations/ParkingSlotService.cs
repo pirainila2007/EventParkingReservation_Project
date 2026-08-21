@@ -1,3 +1,4 @@
+using EventParkingReservation.DTOs.ParkingSlot;
 using EventParkingReservation.Models;
 using EventParkingReservation.Repositories.Interfaces;
 using EventParkingReservation.Services.Interfaces;
@@ -7,194 +8,194 @@ namespace EventParkingReservation.Services.Implementations
     public class ParkingSlotService : IParkingSlotService
     {
         private readonly IParkingSlotRepository _repository;
-        private readonly IEventRepository _eventRepository;
-
 
         public ParkingSlotService(
-            IParkingSlotRepository repository,
-            IEventRepository eventRepository)
+            IParkingSlotRepository repository)
         {
             _repository = repository;
-            _eventRepository = eventRepository;
         }
 
-
-
-        // Get all parking slots
-        public async Task<IEnumerable<ParkingSlot>>
+        // GET ALL
+        public async Task<IEnumerable<ParkingSlotResponseDto>>
             GetAllAsync()
         {
-            return await _repository.GetAllAsync();
+            var slots =
+                await _repository.GetAllAsync();
+
+            return slots.Select(MapToResponse);
         }
 
+        // GET BY EVENT
+        public async Task<IEnumerable<ParkingSlotResponseDto>>
+            GetByEventIdAsync(int eventId)
+        {
+            var slots =
+                await _repository
+                    .GetByEventIdAsync(eventId);
 
+            return slots.Select(MapToResponse);
+        }
 
-        // Get slot details
-        public async Task<ParkingSlot?>
+        // GET BY ID
+        public async Task<ParkingSlotResponseDto?>
             GetByIdAsync(int id)
-        {
-            return await _repository.GetByIdAsync(id);
-        }
-
-
-
-        // Get slots by event
-        public async Task<IEnumerable<ParkingSlot>>
-            GetByEventAsync(int eventId)
-        {
-
-            bool eventExists =
-                await _eventRepository
-                .ExistsAsync(eventId);
-
-
-            if (!eventExists)
-            {
-                throw new Exception(
-                    "Event not found");
-            }
-
-
-            return await _repository
-                .GetByEventAsync(eventId);
-        }
-
-
-
-        // Available slots
-        public async Task<IEnumerable<ParkingSlot>>
-            GetAvailableSlotsAsync(int eventId)
-        {
-
-            bool eventExists =
-                await _eventRepository
-                .ExistsAsync(eventId);
-
-
-            if (!eventExists)
-            {
-                throw new Exception(
-                    "Event not found");
-            }
-
-
-            return await _repository
-                .GetAvailableSlotsAsync(eventId);
-        }
-
-
-
-        // Add parking slot
-        public async Task AddAsync(
-            ParkingSlot slot)
-        {
-            await _repository.AddAsync(slot);
-        }
-
-
-
-        // Add multiple slots
-        public async Task AddRangeAsync(
-            IEnumerable<ParkingSlot> slots)
-        {
-            await _repository.AddRangeAsync(slots);
-        }
-
-
-
-        // Update slot
-        public async Task UpdateAsync(
-            ParkingSlot slot)
-        {
-            await _repository.UpdateAsync(slot);
-        }
-
-
-
-        // Reserve parking slot
-        public async Task ReserveAsync(
-            int parkingSlotId)
-        {
-
-            bool available =
-                await _repository
-                .IsAvailableAsync(parkingSlotId);
-
-
-            if (!available)
-            {
-                throw new Exception(
-                    "Parking slot not available");
-            }
-
-
-            await _repository
-                .ReserveAsync(parkingSlotId);
-        }
-
-
-
-        // Release parking slot
-        public async Task ReleaseAsync(
-            int parkingSlotId)
-        {
-
-            bool exists =
-                await _repository
-                .ExistsAsync(parkingSlotId);
-
-
-            if (!exists)
-            {
-                throw new Exception(
-                    "Parking slot not found");
-            }
-
-
-            await _repository
-                .ReleaseAsync(parkingSlotId);
-        }
-
-
-
-        // Delete parking slot
-        public async Task DeleteAsync(
-            int id)
         {
             var slot =
                 await _repository.GetByIdAsync(id);
 
+            if (slot == null)
+            {
+                return null;
+            }
+
+            return MapToResponse(slot);
+        }
+
+        // CREATE
+        public async Task<ParkingSlotResponseDto>
+            AddAsync(CreateParkingSlotDto dto)
+        {
+            bool eventExists =
+                await _repository
+                    .EventExistsAsync(dto.EventId);
+
+            if (!eventExists)
+            {
+                throw new InvalidOperationException(
+                    "Event not found");
+            }
+
+            bool duplicate =
+                await _repository
+                    .SlotNumberExistsAsync(
+                        dto.EventId,
+                        dto.SlotNumber.Trim());
+
+            if (duplicate)
+            {
+                throw new InvalidOperationException(
+                    "Parking slot number already exists for this event");
+            }
+
+            var slot = new ParkingSlot
+            {
+                EventId = dto.EventId,
+
+                SlotNumber =
+                    dto.SlotNumber.Trim(),
+
+                VehicleType =
+                    dto.VehicleType.Trim(),
+
+                Fee = dto.Fee,
+
+                Status = "Available"
+            };
+
+            await _repository.AddAsync(slot);
+
+            return MapToResponse(slot);
+        }
+
+        // UPDATE
+        public async Task<ParkingSlotResponseDto>
+            UpdateAsync(
+                int id,
+                UpdateParkingSlotDto dto)
+        {
+            var slot =
+                await _repository.GetByIdAsync(id);
 
             if (slot == null)
             {
-                throw new Exception(
+                throw new KeyNotFoundException(
                     "Parking slot not found");
             }
 
+            bool reserved =
+                await _repository
+                    .HasReservationAsync(id);
+
+            if (reserved)
+            {
+                throw new InvalidOperationException(
+                    "Reserved parking slot cannot be modified");
+            }
+
+            bool duplicate =
+                await _repository
+                    .SlotNumberExistsAsync(
+                        slot.EventId,
+                        dto.SlotNumber.Trim(),
+                        id);
+
+            if (duplicate)
+            {
+                throw new InvalidOperationException(
+                    "Parking slot number already exists for this event");
+            }
+
+            slot.SlotNumber =
+                dto.SlotNumber.Trim();
+
+            slot.VehicleType =
+                dto.VehicleType.Trim();
+
+            slot.Fee = dto.Fee;
+
+            await _repository.UpdateAsync(slot);
+
+            return MapToResponse(slot);
+        }
+
+        // DELETE
+        public async Task DeleteAsync(int id)
+        {
+            var slot =
+                await _repository.GetByIdAsync(id);
+
+            if (slot == null)
+            {
+                throw new KeyNotFoundException(
+                    "Parking slot not found");
+            }
+
+            bool reserved =
+                await _repository
+                    .HasReservationAsync(id);
+
+            if (reserved)
+            {
+                throw new InvalidOperationException(
+                    "Reserved parking slot cannot be deleted");
+            }
 
             await _repository.DeleteAsync(slot);
         }
 
-
-
-        // Check availability
-        public async Task<bool>
-            IsAvailableAsync(
-                int parkingSlotId)
+        private static ParkingSlotResponseDto
+            MapToResponse(ParkingSlot slot)
         {
-            return await _repository
-                .IsAvailableAsync(parkingSlotId);
-        }
+            return new ParkingSlotResponseDto
+            {
+                ParkingSlotId =
+                    slot.ParkingSlotId,
 
+                EventId =
+                    slot.EventId,
 
+                SlotNumber =
+                    slot.SlotNumber,
 
-        // Count available slots
-        public async Task<int>
-            CountAvailableSlotsAsync(
-                int eventId)
-        {
-            return await _repository
-                .CountAvailableSlotsAsync(eventId);
+                VehicleType =
+                    slot.VehicleType,
+
+                Fee =
+                    slot.Fee,
+
+                Status =
+                    slot.Status
+            };
         }
     }
 }

@@ -1,34 +1,23 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Notification;
 
 namespace EventParkingReservation.Services.Interfaces
 {
     public interface INotificationService
     {
-        Task<IEnumerable<Notification>> GetAllAsync();
+        Task<IEnumerable<NotificationResponseDto>>
+            GetAllAsync();
 
-        Task<Notification?> GetByIdAsync(
-            int id);
+        Task<IEnumerable<NotificationResponseDto>>
+            GetByCustomerIdAsync(int customerId);
 
-        Task<IEnumerable<Notification>>
-            GetByCustomerAsync(
-                int customerId);
+        Task<NotificationResponseDto?>
+            GetByIdAsync(int id);
 
-        Task AddAsync(
-            Notification notification);
+        Task<NotificationResponseDto>
+            AddAsync(CreateNotificationDto dto);
 
-        Task UpdateAsync(
-            Notification notification);
+        Task MarkAsReadAsync(int id);
 
-        Task MarkAsReadAsync(
-            int notificationId);
-
-        Task MarkAllAsReadAsync(
-            int customerId);
-
-        Task DeleteAsync(
-            int id);
-
-        Task<int> GetUnreadCountAsync(
-            int customerId);
+        Task DeleteAsync(int id);
     }
 }

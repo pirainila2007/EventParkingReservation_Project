@@ -1,4 +1,5 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Seat;
+using EventParkingReservation.Models;
 using EventParkingReservation.Repositories.Interfaces;
 using EventParkingReservation.Services.Interfaces;
 
@@ -7,180 +8,228 @@ namespace EventParkingReservation.Services.Implementations
     public class SeatService : ISeatService
     {
         private readonly ISeatRepository _repository;
-        private readonly IEventRepository _eventRepository;
-
 
         public SeatService(
-            ISeatRepository repository,
-            IEventRepository eventRepository)
+            ISeatRepository repository)
         {
             _repository = repository;
-            _eventRepository = eventRepository;
         }
 
 
+        // ==========================================
+        // Get Seats By Event
+        // ==========================================
 
-        // Get all seats
-        public async Task<IEnumerable<Seat>> GetAllAsync()
+        public async Task<IEnumerable<SeatResponseDto>>
+            GetByEventIdAsync(int eventId)
         {
-            return await _repository.GetAllAsync();
-        }
-
-
-
-        // Get seat details
-        public async Task<Seat?> GetByIdAsync(int id)
-        {
-            return await _repository.GetByIdAsync(id);
-        }
-
-
-
-        // Get event seats
-        public async Task<IEnumerable<Seat>>
-            GetByEventAsync(int eventId)
-        {
-
-            bool eventExists =
-                await _eventRepository
-                .ExistsAsync(eventId);
-
-
-            if (!eventExists)
-            {
-                throw new Exception(
-                    "Event not found");
-            }
-
-
-            return await _repository
-                .GetByEventAsync(eventId);
-        }
-
-
-
-        // Available seats
-        public async Task<IEnumerable<Seat>>
-            GetAvailableSeatsAsync(
-                int eventId)
-        {
-
-            bool eventExists =
-                await _eventRepository
-                .ExistsAsync(eventId);
-
-
-            if (!eventExists)
-            {
-                throw new Exception(
-                    "Event not found");
-            }
-
-
-            return await _repository
-                .GetAvailableSeatsAsync(eventId);
-        }
-
-
-
-        // Add single seat
-        public async Task AddAsync(
-            Seat seat)
-        {
-            await _repository
-                .AddAsync(seat);
-        }
-
-
-
-        // Add multiple seats
-        public async Task AddRangeAsync(
-            IEnumerable<Seat> seats)
-        {
-            await _repository
-                .AddRangeAsync(seats);
-        }
-
-
-
-        // Update seat
-        public async Task UpdateAsync(
-            Seat seat)
-        {
-            await _repository
-                .UpdateAsync(seat);
-        }
-
-
-
-        // Update seat status
-        public async Task UpdateStatusAsync(
-            int seatId,
-            string status)
-        {
-
-            bool exists =
+            var seats =
                 await _repository
-                .ExistsAsync(seatId);
+                    .GetByEventIdAsync(eventId);
 
-
-            if (!exists)
-            {
-                throw new Exception(
-                    "Seat not found");
-            }
-
-
-            await _repository
-                .UpdateStatusAsync(
-                    seatId,
-                    status);
+            return seats.Select(MapToResponse);
         }
 
 
+        // ==========================================
+        // Get Seat By Id
+        // ==========================================
 
-        // Delete seat
-        public async Task DeleteAsync(
-            int id)
+        public async Task<SeatResponseDto?>
+            GetByIdAsync(int seatId)
         {
             var seat =
                 await _repository
-                .GetByIdAsync(id);
-
-
+                    .GetByIdAsync(seatId);
 
             if (seat == null)
             {
-                throw new Exception(
+                return null;
+            }
+
+            return MapToResponse(seat);
+        }
+
+
+        // ==========================================
+        // Create Seat
+        // ==========================================
+
+        public async Task<SeatResponseDto>
+            AddAsync(CreateSeatDto dto)
+        {
+            // Check event exists
+            var eventData =
+                await _repository
+                    .GetEventByIdAsync(dto.EventId);
+
+            if (eventData == null)
+            {
+                throw new InvalidOperationException(
+                    "Event not found");
+            }
+
+
+            // Check duplicate seat number
+            bool duplicate =
+                await _repository
+                    .SeatNumberExistsAsync(
+                        dto.EventId,
+                        dto.SeatNumber);
+
+            if (duplicate)
+            {
+                throw new InvalidOperationException(
+                    "Seat number already exists for this event");
+            }
+
+
+            // Check event capacity
+            int currentSeatCount =
+                await _repository
+                    .CountByEventAsync(dto.EventId);
+
+            if (currentSeatCount >= eventData.Capacity)
+            {
+                throw new InvalidOperationException(
+                    "Event seat capacity has been reached");
+            }
+
+
+            var seat = new Seat
+            {
+                EventId = dto.EventId,
+
+                SeatNumber =
+                    dto.SeatNumber.Trim(),
+
+                SeatType =
+                    dto.SeatType.Trim(),
+
+                Price = dto.Price,
+
+                Status = "Available"
+            };
+
+
+            await _repository.AddAsync(seat);
+
+
+            return MapToResponse(seat);
+        }
+
+
+        // ==========================================
+        // Update Seat
+        // ==========================================
+
+        public async Task<SeatResponseDto>
+            UpdateAsync(
+                int seatId,
+                UpdateSeatDto dto)
+        {
+            var seat =
+                await _repository
+                    .GetByIdAsync(seatId);
+
+            if (seat == null)
+            {
+                throw new KeyNotFoundException(
                     "Seat not found");
             }
 
 
+            // Booked seat cannot be modified
+            bool hasBooking =
+                await _repository
+                    .HasBookingsAsync(seatId);
 
-            await _repository
-                .DeleteAsync(seat);
+            if (hasBooking)
+            {
+                throw new InvalidOperationException(
+                    "Booked seat cannot be modified");
+            }
+
+
+            // Check duplicate seat number
+            bool duplicate =
+                await _repository
+                    .SeatNumberExistsAsync(
+                        seat.EventId,
+                        dto.SeatNumber,
+                        seatId);
+
+            if (duplicate)
+            {
+                throw new InvalidOperationException(
+                    "Seat number already exists for this event");
+            }
+
+
+            seat.SeatNumber =
+                dto.SeatNumber.Trim();
+
+            seat.SeatType =
+                dto.SeatType.Trim();
+
+            seat.Price = dto.Price;
+
+
+            await _repository.UpdateAsync(seat);
+
+
+            return MapToResponse(seat);
         }
 
 
+        // ==========================================
+        // Delete Seat
+        // ==========================================
 
-        // Check availability
-        public async Task<bool>
-            IsSeatAvailableAsync(
-                int seatId)
+        public async Task DeleteAsync(int seatId)
         {
-            return await _repository
-                .IsSeatAvailableAsync(seatId);
+            var seat =
+                await _repository
+                    .GetByIdAsync(seatId);
+
+            if (seat == null)
+            {
+                throw new KeyNotFoundException(
+                    "Seat not found");
+            }
+
+
+            bool hasBooking =
+                await _repository
+                    .HasBookingsAsync(seatId);
+
+            if (hasBooking)
+            {
+                throw new InvalidOperationException(
+                    "Booked seat cannot be deleted");
+            }
+
+
+            await _repository.DeleteAsync(seat);
         }
 
 
+        // ==========================================
+        // Mapping
+        // ==========================================
 
-        // Count available seats
-        public async Task<int>
-            CountAvailableSeatsAsync(
-                int eventId)
+        private static SeatResponseDto
+            MapToResponse(Seat seat)
         {
-            return await _repository
-                .CountAvailableSeatsAsync(eventId);
+            return new SeatResponseDto
+            {
+                SeatId = seat.SeatId,
+                EventId = seat.EventId,
+                SeatNumber = seat.SeatNumber,
+                SeatType = seat.SeatType,
+                Price = seat.Price,
+                Status = seat.Status
+            };
         }
     }
 }

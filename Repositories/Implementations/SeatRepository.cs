@@ -9,63 +9,110 @@ namespace EventParkingReservation.Repositories.Implementations
     {
         private readonly ApplicationDbContext _context;
 
-
-        public SeatRepository(ApplicationDbContext context)
+        public SeatRepository(
+            ApplicationDbContext context)
         {
             _context = context;
         }
 
 
+        // ==========================================
+        // Get Seats By Event
+        // ==========================================
 
-        // Get all seats
-        public async Task<IEnumerable<Seat>> GetAllAsync()
+        public async Task<IEnumerable<Seat>>
+            GetByEventIdAsync(int eventId)
         {
             return await _context.Seats
-                .Include(s => s.Event)
+                .AsNoTracking()
+                .Where(s => s.EventId == eventId)
+                .OrderBy(s => s.SeatNumber)
                 .ToListAsync();
         }
 
 
+        // ==========================================
+        // Get Seat By Id
+        // ==========================================
 
-        // Get seat by id
-        public async Task<Seat?> GetByIdAsync(int id)
+        public async Task<Seat?>
+            GetByIdAsync(int seatId)
         {
             return await _context.Seats
-                .Include(s => s.Event)
-                .FirstOrDefaultAsync(s =>
-                    s.SeatId == id);
+                .FirstOrDefaultAsync(
+                    s => s.SeatId == seatId);
         }
 
 
+        // ==========================================
+        // Get Event
+        // ==========================================
 
-        // Get seats by event
-        public async Task<IEnumerable<Seat>>
-            GetByEventAsync(int eventId)
+        public async Task<Event?>
+            GetEventByIdAsync(int eventId)
         {
-            return await _context.Seats
-                .Where(s =>
-                    s.EventId == eventId)
-                .OrderBy(s =>
-                    s.SeatNumber)
-                .ToListAsync();
+            return await _context.Events
+                .AsNoTracking()
+                .FirstOrDefaultAsync(
+                    e => e.EventId == eventId);
         }
 
 
+        // ==========================================
+        // Check Duplicate Seat Number
+        // ==========================================
 
-        // Get available seats
-        public async Task<IEnumerable<Seat>>
-            GetAvailableSeatsAsync(int eventId)
+        public async Task<bool>
+            SeatNumberExistsAsync(
+                int eventId,
+                string seatNumber,
+                int? excludeSeatId = null)
         {
-            return await _context.Seats
+            var query = _context.Seats
                 .Where(s =>
                     s.EventId == eventId &&
-                    s.Status == "Available")
-                .ToListAsync();
+                    s.SeatNumber == seatNumber);
+
+            if (excludeSeatId.HasValue)
+            {
+                query = query.Where(
+                    s => s.SeatId != excludeSeatId.Value);
+            }
+
+            return await query.AnyAsync();
         }
 
 
+        // ==========================================
+        // Count Seats In Event
+        // ==========================================
 
-        // Add new seat
+        public async Task<int>
+            CountByEventAsync(int eventId)
+        {
+            return await _context.Seats
+                .CountAsync(
+                    s => s.EventId == eventId);
+        }
+
+
+        // ==========================================
+        // Check Seat Has Booking
+        // ==========================================
+
+        public async Task<bool>
+            HasBookingsAsync(int seatId)
+        {
+            return await _context.BookingSeats
+                .AnyAsync(
+                    bs => bs.SeatId == seatId);
+        }
+
+
+        // ==========================================
+        // Add Seat
+        // ==========================================
+
         public async Task AddAsync(Seat seat)
         {
             await _context.Seats
@@ -75,93 +122,27 @@ namespace EventParkingReservation.Repositories.Implementations
         }
 
 
+        // ==========================================
+        // Update Seat
+        // ==========================================
 
-        // Add multiple seats
-        public async Task AddRangeAsync(
-            IEnumerable<Seat> seats)
-        {
-            await _context.Seats
-                .AddRangeAsync(seats);
-
-            await _context.SaveChangesAsync();
-        }
-
-
-
-        // Update seat
         public async Task UpdateAsync(Seat seat)
         {
-            _context.Seats
-                .Update(seat);
+            _context.Seats.Update(seat);
 
             await _context.SaveChangesAsync();
         }
 
 
+        // ==========================================
+        // Delete Seat
+        // ==========================================
 
-        // Update seat status
-        public async Task UpdateStatusAsync(
-            int seatId,
-            string status)
-        {
-            var seat = await _context.Seats
-                .FirstOrDefaultAsync(s =>
-                    s.SeatId == seatId);
-
-
-            if (seat != null)
-            {
-                seat.Status = status;
-
-                _context.Seats.Update(seat);
-
-                await _context.SaveChangesAsync();
-            }
-        }
-
-
-
-        // Delete seat
         public async Task DeleteAsync(Seat seat)
         {
-            _context.Seats
-                .Remove(seat);
+            _context.Seats.Remove(seat);
 
             await _context.SaveChangesAsync();
-        }
-
-
-
-        // Check seat exists
-        public async Task<bool> ExistsAsync(int seatId)
-        {
-            return await _context.Seats
-                .AnyAsync(s =>
-                    s.SeatId == seatId);
-        }
-
-
-
-        // Check seat availability
-        public async Task<bool>
-            IsSeatAvailableAsync(int seatId)
-        {
-            return await _context.Seats
-                .AnyAsync(s =>
-                    s.SeatId == seatId &&
-                    s.Status == "Available");
-        }
-
-
-
-        // Count available seats
-        public async Task<int>
-            CountAvailableSeatsAsync(int eventId)
-        {
-            return await _context.Seats
-                .CountAsync(s =>
-                    s.EventId == eventId &&
-                    s.Status == "Available");
         }
     }
 }

@@ -1,35 +1,27 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Text.Json.Serialization;
 
 namespace EventParkingReservation.Models
 {
     public class Notification
     {
-        [Key]
         public int NotificationId { get; set; }
-
 
         public int CustomerId { get; set; }
 
-
-        [Required]
         public string Message { get; set; }
-
+            = string.Empty;
 
         public string Type { get; set; }
-        // Booking / Payment / Event Update
-
+            = string.Empty;
 
         public bool IsRead { get; set; }
             = false;
 
-
         public DateTime CreatedDate { get; set; }
-            = DateTime.Now;
+            = DateTime.UtcNow;
 
-
-
-        // Navigation
-
+        [JsonIgnore]
         public Customer Customer { get; set; }
+            = null!;
     }
 }

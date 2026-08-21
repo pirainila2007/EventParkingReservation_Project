@@ -1,20 +1,17 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Notification;
 using EventParkingReservation.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
 
 namespace EventParkingReservation.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
-    public class NotificationController : ControllerBase
+    public class NotificationController
+        : ControllerBase
     {
-
-        private readonly INotificationService _service;
-
-
+        private readonly INotificationService
+            _service;
 
         public NotificationController(
             INotificationService service)
@@ -22,234 +19,128 @@ namespace EventParkingReservation.Controllers
             _service = service;
         }
 
-
-
-
-
-        // GET:
-        // api/Notification
+        // GET: api/Notification
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAll()
         {
-
             var notifications =
-                await _service
-                .GetAllAsync();
-
+                await _service.GetAllAsync();
 
             return Ok(notifications);
         }
 
-
-
-
-
-        // GET:
-        // api/Notification/5
-        [HttpGet("{id}")]
+        // GET: api/Notification/5
+        [HttpGet("{id:int}")]
         public async Task<IActionResult>
-            GetById(
-                int id)
+            GetById(int id)
         {
-
             var notification =
-                await _service
-                .GetByIdAsync(id);
-
-
+                await _service.GetByIdAsync(id);
 
             if (notification == null)
             {
                 return NotFound(new
                 {
                     message =
-                    "Notification not found"
+                        "Notification not found"
                 });
             }
-
-
 
             return Ok(notification);
         }
 
-
-
-
-
         // GET:
-        // api/Notification/customer/5
-        [HttpGet("customer/{customerId}")]
+        // api/Notification/customer/1
+        [HttpGet("customer/{customerId:int}")]
         public async Task<IActionResult>
-            GetByCustomer(
-                int customerId)
+            GetByCustomer(int customerId)
         {
-
             var notifications =
                 await _service
-                .GetByCustomerAsync(
-                    customerId);
-
-
+                    .GetByCustomerIdAsync(
+                        customerId);
 
             return Ok(notifications);
         }
 
-
-
-
-
-        // POST:
-        // api/Notification
+        // POST: api/Notification
         [HttpPost]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
-            Create(
-                Notification notification)
+            Create(CreateNotificationDto dto)
         {
-
-            await _service
-                .AddAsync(notification);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Notification created successfully"
-            });
-        }
+                var notification =
+                    await _service.AddAsync(dto);
 
+                return Ok(new
+                {
+                    message =
+                        "Notification created successfully",
 
-
-
-
-        // PUT:
-        // api/Notification/5
-        [HttpPut("{id}")]
-        public async Task<IActionResult>
-            Update(
-                int id,
-                Notification notification)
-        {
-
-            if (id != notification.NotificationId)
-            {
-                return BadRequest(
-                    "Invalid notification id");
+                    data = notification
+                });
             }
-
-
-
-            await _service
-                .UpdateAsync(notification);
-
-
-
-            return Ok(new
+            catch (InvalidOperationException ex)
             {
-                message =
-                "Notification updated successfully"
-            });
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
-
-
-
-
 
         // PUT:
-        // api/Notification/read/5
-        [HttpPut("read/{id}")]
+        // api/Notification/5/read
+        [HttpPut("{id:int}/read")]
         public async Task<IActionResult>
-            MarkAsRead(
-                int id)
+            MarkAsRead(int id)
         {
-
-            await _service
-                .MarkAsReadAsync(id);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Notification marked as read"
-            });
-        }
-
-
-
-
-
-        // PUT:
-        // api/Notification/read-all/5
-        [HttpPut("read-all/{customerId}")]
-        public async Task<IActionResult>
-            MarkAllAsRead(
-                int customerId)
-        {
-
-            await _service
-                .MarkAllAsReadAsync(
-                    customerId);
-
-
-
-            return Ok(new
-            {
-                message =
-                "All notifications marked as read"
-            });
-        }
-
-
-
-
-
-        // GET:
-        // api/Notification/unread-count/5
-        [HttpGet("unread-count/{customerId}")]
-        public async Task<IActionResult>
-            UnreadCount(
-                int customerId)
-        {
-
-            int count =
                 await _service
-                .GetUnreadCountAsync(
-                    customerId);
+                    .MarkAsReadAsync(id);
 
-
-
-            return Ok(new
+                return Ok(new
+                {
+                    message =
+                        "Notification marked as read"
+                });
+            }
+            catch (KeyNotFoundException ex)
             {
-                unreadCount =
-                count
-            });
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
         }
 
-
-
-
-
-        // DELETE:
-        // api/Notification/5
-        [HttpDelete("{id}")]
+        // DELETE: api/Notification/5
+        [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
-            Delete(
-                int id)
+            Delete(int id)
         {
-
-            await _service
-                .DeleteAsync(id);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Notification deleted successfully"
-            });
+                await _service.DeleteAsync(id);
+
+                return Ok(new
+                {
+                    message =
+                        "Notification deleted successfully"
+                });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
         }
     }
 }

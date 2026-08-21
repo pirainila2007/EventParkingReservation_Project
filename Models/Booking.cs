@@ -1,22 +1,15 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace EventParkingReservation.Models
+﻿namespace EventParkingReservation.Models
 {
     public class Booking
     {
-        [Key]
         public int BookingId { get; set; }
 
-
         public string BookingNumber { get; set; }
+            = string.Empty;
 
 
-        [Required]
         public int CustomerId { get; set; }
 
-
-        [Required]
         public int EventId { get; set; }
 
 
@@ -26,14 +19,11 @@ namespace EventParkingReservation.Models
 
         public int TotalSeats { get; set; }
 
-
-        [Column(TypeName = "decimal(18,2)")]
         public decimal TotalAmount { get; set; }
 
 
         public string Status { get; set; }
             = "Pending";
-
 
         public string PaymentStatus { get; set; }
             = "Pending";
@@ -42,22 +32,28 @@ namespace EventParkingReservation.Models
         public DateTime? HoldExpiresAt { get; set; }
 
 
-
         // Navigation
-
         public Customer Customer { get; set; }
-
+            = null!;
 
         public Event Event { get; set; }
+            = null!;
 
 
-        public ICollection<BookingSeat> BookingSeats { get; set; }
-            = new List<BookingSeat>();
+        public ICollection<BookingSeat> BookingSeats
+        {
+            get;
+            set;
+        } = new List<BookingSeat>();
 
 
-        public Payment Payment { get; set; }
+        public Payment? Payment { get; set; }
 
-
-        public ParkingReservation ParkingReservation { get; set; }
+        public ParkingReservation?
+            ParkingReservation
+        {
+            get;
+            set;
+        }
     }
 }

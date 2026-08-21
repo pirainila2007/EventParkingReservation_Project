@@ -1,39 +1,29 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.Text.Json.Serialization;
 
 namespace EventParkingReservation.Models
 {
     public class Payment
     {
-        [Key]
         public int PaymentId { get; set; }
-
 
         public int BookingId { get; set; }
 
-
-        [Column(TypeName = "decimal(18,2)")]
         public decimal Amount { get; set; }
 
-
         public string PaymentMethod { get; set; }
-        // Card / Cash / Online
-
+            = string.Empty;
 
         public string TransactionId { get; set; }
-
+            = string.Empty;
 
         public string PaymentStatus { get; set; }
-            = "Pending";
-
+            = "Completed";
 
         public DateTime PaymentDate { get; set; }
-            = DateTime.Now;
+            = DateTime.UtcNow;
 
-
-
-        // Navigation
-
+        [JsonIgnore]
         public Booking Booking { get; set; }
+            = null!;
     }
 }

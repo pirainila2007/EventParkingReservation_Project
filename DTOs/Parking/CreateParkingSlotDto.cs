@@ -1,13 +1,23 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace EventParkingReservation.DTOs.ParkingReservation
+namespace EventParkingReservation.DTOs.ParkingSlot
 {
-    public class CreateParkingReservationDto
+    public class CreateParkingSlotDto
     {
-        public int BookingId { get; set; }
+        [Required]
+        [Range(1, int.MaxValue)]
+        public int EventId { get; set; }
 
-        public int ParkingSlotId { get; set; }
+        [Required]
+        [StringLength(20)]
+        public string SlotNumber { get; set; } = string.Empty;
 
-        public string VehicleNumber { get; set; } = string.Empty;
+        [Required]
+        [StringLength(50)]
+        public string VehicleType { get; set; } = string.Empty;
+
+        [Required]
+        [Range(0, 100000)]
+        public decimal Fee { get; set; }
     }
 }

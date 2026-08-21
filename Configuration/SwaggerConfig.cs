@@ -19,19 +19,38 @@ namespace EventParkingReservation.Configuration
                     });
 
 
+                // =============================================
+                // JWT BEARER AUTHENTICATION
+                // =============================================
+
                 options.AddSecurityDefinition(
                     "Bearer",
                     new OpenApiSecurityScheme
                     {
-                        Name = "Authorization",
-                        Type = SecuritySchemeType.Http,
-                        Scheme = "Bearer",
-                        BearerFormat = "JWT",
-                        In = ParameterLocation.Header,
+                        Name =
+                            "Authorization",
+
+                        Type =
+                            SecuritySchemeType.Http,
+
+                        Scheme =
+                            "bearer",
+
+                        BearerFormat =
+                            "JWT",
+
+                        In =
+                            ParameterLocation.Header,
+
                         Description =
-                        "Enter JWT Token: Bearer {token}"
+                            "Paste the JWT token only. " +
+                            "Swagger will automatically add the Bearer prefix."
                     });
 
+
+                // =============================================
+                // APPLY JWT TO SWAGGER ENDPOINTS
+                // =============================================
 
                 options.AddSecurityRequirement(
                     new OpenApiSecurityRequirement
@@ -40,14 +59,17 @@ namespace EventParkingReservation.Configuration
                             new OpenApiSecurityScheme
                             {
                                 Reference =
-                                new OpenApiReference
-                                {
-                                    Type =
-                                    ReferenceType.SecurityScheme,
-                                    Id="Bearer"
-                                }
+                                    new OpenApiReference
+                                    {
+                                        Type =
+                                            ReferenceType.SecurityScheme,
+
+                                        Id =
+                                            "Bearer"
+                                    }
                             },
-                            new string[]{}
+
+                            Array.Empty<string>()
                         }
                     });
             });

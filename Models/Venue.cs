@@ -1,34 +1,32 @@
-using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace EventParkingReservation.Models
 {
     public class Venue
     {
-        [Key]
         public int VenueId { get; set; }
 
-
-        [Required]
         public string VenueName { get; set; }
-
+            = string.Empty;
 
         public string Location { get; set; }
-
+            = string.Empty;
 
         public int Capacity { get; set; }
 
-
         public string Description { get; set; }
-
+            = string.Empty;
 
         public string Status { get; set; }
             = "Active";
 
 
-
-        // Navigation
-
-        public ICollection<Event> Events { get; set; }
-            = new List<Event>();
+        // Prevent Venue -> Events -> Venue cycle
+        [JsonIgnore]
+        public ICollection<Event> Events
+        {
+            get;
+            set;
+        } = new List<Event>();
     }
 }

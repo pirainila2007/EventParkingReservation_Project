@@ -1,6 +1,6 @@
-﻿namespace EventParkingReservation.DTOs.Parking
+﻿namespace EventParkingReservation.DTOs.ParkingSlot
 {
-    public class ParkingSlotDto
+    public class ParkingSlotResponseDto
     {
         public int ParkingSlotId { get; set; }
 
@@ -8,6 +8,10 @@
 
         public string SlotNumber { get; set; } = string.Empty;
 
-        public bool IsReserved { get; set; }
+        public string VehicleType { get; set; } = string.Empty;
+
+        public decimal Fee { get; set; }
+
+        public string Status { get; set; } = string.Empty;
     }
 }

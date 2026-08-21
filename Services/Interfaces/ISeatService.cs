@@ -1,36 +1,23 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Seat;
 
 namespace EventParkingReservation.Services.Interfaces
 {
     public interface ISeatService
     {
-        Task<IEnumerable<Seat>> GetAllAsync();
+        Task<IEnumerable<SeatResponseDto>>
+            GetByEventIdAsync(int eventId);
 
-        Task<Seat?> GetByIdAsync(int id);
+        Task<SeatResponseDto?>
+            GetByIdAsync(int seatId);
 
-        Task<IEnumerable<Seat>> GetByEventAsync(
-            int eventId);
+        Task<SeatResponseDto>
+            AddAsync(CreateSeatDto dto);
 
-        Task<IEnumerable<Seat>> GetAvailableSeatsAsync(
-            int eventId);
+        Task<SeatResponseDto>
+            UpdateAsync(
+                int seatId,
+                UpdateSeatDto dto);
 
-        Task AddAsync(Seat seat);
-
-        Task AddRangeAsync(
-            IEnumerable<Seat> seats);
-
-        Task UpdateAsync(Seat seat);
-
-        Task UpdateStatusAsync(
-            int seatId,
-            string status);
-
-        Task DeleteAsync(int id);
-
-        Task<bool> IsSeatAvailableAsync(
-            int seatId);
-
-        Task<int> CountAvailableSeatsAsync(
-            int eventId);
+        Task DeleteAsync(int seatId);
     }
 }

@@ -9,179 +9,105 @@ namespace EventParkingReservation.Repositories.Implementations
     {
         private readonly ApplicationDbContext _context;
 
-
-        public ParkingSlotRepository(ApplicationDbContext context)
+        public ParkingSlotRepository(
+            ApplicationDbContext context)
         {
             _context = context;
         }
 
-
-
-        // Get all parking slots
+        // GET ALL
         public async Task<IEnumerable<ParkingSlot>> GetAllAsync()
         {
             return await _context.ParkingSlots
-                .Include(p => p.Event)
+                .AsNoTracking()
+                .OrderBy(p => p.SlotNumber)
                 .ToListAsync();
         }
 
+        // GET BY EVENT
+        public async Task<IEnumerable<ParkingSlot>>
+            GetByEventIdAsync(int eventId)
+        {
+            return await _context.ParkingSlots
+                .AsNoTracking()
+                .Where(p => p.EventId == eventId)
+                .OrderBy(p => p.SlotNumber)
+                .ToListAsync();
+        }
 
-
-        // Get parking slot by id
+        // GET BY ID
         public async Task<ParkingSlot?> GetByIdAsync(int id)
         {
             return await _context.ParkingSlots
-                .Include(p => p.Event)
-                .FirstOrDefaultAsync(p =>
-                    p.ParkingSlotId == id);
+                .FirstOrDefaultAsync(
+                    p => p.ParkingSlotId == id);
         }
 
-
-
-        // Get parking slots by event
-        public async Task<IEnumerable<ParkingSlot>>
-            GetByEventAsync(int eventId)
+        // CHECK EVENT EXISTS
+        public async Task<bool> EventExistsAsync(int eventId)
         {
-            return await _context.ParkingSlots
-                .Where(p =>
-                    p.EventId == eventId)
-                .ToListAsync();
+            return await _context.Events
+                .AnyAsync(
+                    e => e.EventId == eventId);
         }
 
-
-
-        // Get available parking slots
-        public async Task<IEnumerable<ParkingSlot>>
-            GetAvailableSlotsAsync(int eventId)
+        // CHECK DUPLICATE SLOT NUMBER
+        public async Task<bool> SlotNumberExistsAsync(
+            int eventId,
+            string slotNumber,
+            int? excludeId = null)
         {
-            return await _context.ParkingSlots
+            var query = _context.ParkingSlots
                 .Where(p =>
                     p.EventId == eventId &&
-                    p.Status == "Available")
-                .ToListAsync();
+                    p.SlotNumber == slotNumber);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(
+                    p => p.ParkingSlotId != excludeId.Value);
+            }
+
+            return await query.AnyAsync();
         }
 
+        // CHECK RESERVATION
+        public async Task<bool> HasReservationAsync(
+            int parkingSlotId)
+        {
+            return await _context.ParkingReservations
+                .AnyAsync(
+                    p => p.ParkingSlotId == parkingSlotId);
+        }
 
-
-        // Add parking slot
-        public async Task AddAsync(ParkingSlot slot)
+        // ADD
+        public async Task AddAsync(
+            ParkingSlot parkingSlot)
         {
             await _context.ParkingSlots
-                .AddAsync(slot);
+                .AddAsync(parkingSlot);
 
             await _context.SaveChangesAsync();
         }
 
-
-
-        // Add multiple parking slots
-        public async Task AddRangeAsync(
-            IEnumerable<ParkingSlot> slots)
-        {
-            await _context.ParkingSlots
-                .AddRangeAsync(slots);
-
-            await _context.SaveChangesAsync();
-        }
-
-
-
-        // Update parking slot
-        public async Task UpdateAsync(ParkingSlot slot)
+        // UPDATE
+        public async Task UpdateAsync(
+            ParkingSlot parkingSlot)
         {
             _context.ParkingSlots
-                .Update(slot);
+                .Update(parkingSlot);
 
             await _context.SaveChangesAsync();
         }
 
-
-
-        // Reserve parking slot
-        public async Task ReserveAsync(
-            int parkingSlotId)
-        {
-            var slot = await _context.ParkingSlots
-                .FirstOrDefaultAsync(p =>
-                    p.ParkingSlotId == parkingSlotId);
-
-
-            if (slot != null)
-            {
-                slot.Status = "Reserved";
-
-                _context.ParkingSlots.Update(slot);
-
-                await _context.SaveChangesAsync();
-            }
-        }
-
-
-
-        // Release parking slot
-        public async Task ReleaseAsync(
-            int parkingSlotId)
-        {
-            var slot = await _context.ParkingSlots
-                .FirstOrDefaultAsync(p =>
-                    p.ParkingSlotId == parkingSlotId);
-
-
-            if (slot != null)
-            {
-                slot.Status = "Available";
-
-                _context.ParkingSlots.Update(slot);
-
-                await _context.SaveChangesAsync();
-            }
-        }
-
-
-
-        // Delete parking slot
+        // DELETE
         public async Task DeleteAsync(
-            ParkingSlot slot)
+            ParkingSlot parkingSlot)
         {
             _context.ParkingSlots
-                .Remove(slot);
+                .Remove(parkingSlot);
 
             await _context.SaveChangesAsync();
-        }
-
-
-
-        // Check parking slot exists
-        public async Task<bool> ExistsAsync(
-            int parkingSlotId)
-        {
-            return await _context.ParkingSlots
-                .AnyAsync(p =>
-                    p.ParkingSlotId == parkingSlotId);
-        }
-
-
-
-        // Check parking availability
-        public async Task<bool>
-            IsAvailableAsync(int parkingSlotId)
-        {
-            return await _context.ParkingSlots
-                .AnyAsync(p =>
-                    p.ParkingSlotId == parkingSlotId &&
-                    p.Status == "Available");
-        }
-
-
-
-        // Count available slots
-        public async Task<int>
-            CountAvailableSlotsAsync(int eventId)
-        {
-            return await _context.ParkingSlots
-                .CountAsync(p =>
-                    p.EventId == eventId &&
-                    p.Status == "Available");
         }
     }
 }

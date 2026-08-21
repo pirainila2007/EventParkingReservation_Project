@@ -6,28 +6,23 @@ namespace EventParkingReservation.Repositories.Interfaces
     {
         Task<IEnumerable<ParkingSlot>> GetAllAsync();
 
+        Task<IEnumerable<ParkingSlot>> GetByEventIdAsync(int eventId);
+
         Task<ParkingSlot?> GetByIdAsync(int id);
 
-        Task<IEnumerable<ParkingSlot>> GetByEventAsync(int eventId);
+        Task<bool> EventExistsAsync(int eventId);
 
-        Task<IEnumerable<ParkingSlot>> GetAvailableSlotsAsync(int eventId);
+        Task<bool> SlotNumberExistsAsync(
+            int eventId,
+            string slotNumber,
+            int? excludeId = null);
 
-        Task AddAsync(ParkingSlot slot);
+        Task<bool> HasReservationAsync(int parkingSlotId);
 
-        Task AddRangeAsync(IEnumerable<ParkingSlot> slots);
+        Task AddAsync(ParkingSlot parkingSlot);
 
-        Task UpdateAsync(ParkingSlot slot);
+        Task UpdateAsync(ParkingSlot parkingSlot);
 
-        Task ReserveAsync(int parkingSlotId);
-
-        Task ReleaseAsync(int parkingSlotId);
-
-        Task DeleteAsync(ParkingSlot slot);
-
-        Task<bool> ExistsAsync(int parkingSlotId);
-
-        Task<bool> IsAvailableAsync(int parkingSlotId);
-
-        Task<int> CountAvailableSlotsAsync(int eventId);
+        Task DeleteAsync(ParkingSlot parkingSlot);
     }
 }

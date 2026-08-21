@@ -1,8 +1,7 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Seat;
 using EventParkingReservation.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
 
 namespace EventParkingReservation.Controllers
 {
@@ -12,8 +11,6 @@ namespace EventParkingReservation.Controllers
     {
         private readonly ISeatService _service;
 
-
-
         public SeatController(
             ISeatService service)
         {
@@ -21,273 +18,158 @@ namespace EventParkingReservation.Controllers
         }
 
 
+        // ==========================================
+        // GET: api/Seat/event/1
+        // ==========================================
 
-
-
-        // GET: api/Seat
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("event/{eventId:int}")]
+        public async Task<IActionResult>
+            GetByEvent(int eventId)
         {
             var seats =
-                await _service.GetAllAsync();
-
+                await _service
+                    .GetByEventIdAsync(eventId);
 
             return Ok(seats);
         }
 
 
+        // ==========================================
+        // GET: api/Seat/1
+        // ==========================================
 
-
-
-        // GET: api/Seat/5
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(
-            int id)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult>
+            GetById(int id)
         {
-
             var seat =
-                await _service.GetByIdAsync(id);
-
-
+                await _service
+                    .GetByIdAsync(id);
 
             if (seat == null)
             {
                 return NotFound(new
                 {
-                    message =
-                    "Seat not found"
+                    message = "Seat not found"
                 });
             }
-
-
 
             return Ok(seat);
         }
 
 
+        // ==========================================
+        // POST: api/Seat
+        // Admin Only
+        // ==========================================
 
-
-
-        // GET:
-        // api/Seat/event/5
-        [HttpGet("event/{eventId}")]
-        public async Task<IActionResult>
-            GetByEvent(
-                int eventId)
-        {
-
-            var seats =
-                await _service
-                .GetByEventAsync(eventId);
-
-
-
-            return Ok(seats);
-        }
-
-
-
-
-
-        // GET:
-        // api/Seat/available/5
-        [HttpGet("available/{eventId}")]
-        public async Task<IActionResult>
-            GetAvailableSeats(
-                int eventId)
-        {
-
-            var seats =
-                await _service
-                .GetAvailableSeatsAsync(eventId);
-
-
-
-            return Ok(seats);
-        }
-
-
-
-
-
-        // POST:
-        // api/Seat
         [HttpPost]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
-            Create(
-                Seat seat)
+            Create(CreateSeatDto dto)
         {
-
-            await _service
-                .AddAsync(seat);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Seat created successfully"
-            });
+                var seat =
+                    await _service
+                        .AddAsync(dto);
+
+                return CreatedAtAction(
+                    nameof(GetById),
+                    new
+                    {
+                        id = seat.SeatId
+                    },
+                    seat);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
 
 
+        // ==========================================
+        // PUT: api/Seat/1
+        // Admin Only
+        // ==========================================
 
-
-
-        // POST:
-        // api/Seat/bulk
-        [HttpPost("bulk")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult>
-            CreateMultiple(
-                IEnumerable<Seat> seats)
-        {
-
-            await _service
-                .AddRangeAsync(seats);
-
-
-
-            return Ok(new
-            {
-                message =
-                "Seats created successfully"
-            });
-        }
-
-
-
-
-
-        // PUT:
-        // api/Seat/5
-        [HttpPut("{id}")]
+        [HttpPut("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
             Update(
                 int id,
-                Seat seat)
+                UpdateSeatDto dto)
         {
-
-            if (id != seat.SeatId)
+            try
             {
-                return BadRequest(
-                    "Invalid seat id");
+                var seat =
+                    await _service
+                        .UpdateAsync(id, dto);
+
+                return Ok(new
+                {
+                    message =
+                        "Seat updated successfully",
+
+                    data = seat
+                });
             }
-
-
-
-            await _service
-                .UpdateAsync(seat);
-
-
-
-            return Ok(new
+            catch (KeyNotFoundException ex)
             {
-                message =
-                "Seat updated successfully"
-            });
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
 
 
+        // ==========================================
+        // DELETE: api/Seat/1
+        // Admin Only
+        // ==========================================
 
-
-
-        // PUT:
-        // api/Seat/status/5?status=Reserved
-        [HttpPut("status/{id}")]
-        public async Task<IActionResult>
-            UpdateStatus(
-                int id,
-                string status)
-        {
-
-            await _service
-                .UpdateStatusAsync(
-                    id,
-                    status);
-
-
-
-            return Ok(new
-            {
-                message =
-                "Seat status updated"
-            });
-        }
-
-
-
-
-
-        // GET:
-        // api/Seat/check/5
-        [HttpGet("check/{id}")]
-        public async Task<IActionResult>
-            CheckAvailability(
-                int id)
-        {
-
-            bool available =
-                await _service
-                .IsSeatAvailableAsync(id);
-
-
-
-            return Ok(new
-            {
-                available
-            });
-        }
-
-
-
-
-
-        // GET:
-        // api/Seat/count/5
-        [HttpGet("count/{eventId}")]
-        public async Task<IActionResult>
-            CountAvailable(
-                int eventId)
-        {
-
-            int count =
-                await _service
-                .CountAvailableSeatsAsync(eventId);
-
-
-
-            return Ok(new
-            {
-                availableSeats = count
-            });
-        }
-
-
-
-
-
-        // DELETE:
-        // api/Seat/5
-        [HttpDelete("{id}")]
+        [HttpDelete("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
-            Delete(
-                int id)
+            Delete(int id)
         {
-
-            await _service
-                .DeleteAsync(id);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Seat deleted successfully"
-            });
+                await _service
+                    .DeleteAsync(id);
+
+                return Ok(new
+                {
+                    message =
+                        "Seat deleted successfully"
+                });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
     }
 }

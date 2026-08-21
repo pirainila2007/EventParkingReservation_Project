@@ -77,7 +77,7 @@ namespace EventParkingReservation.Controllers
             var category = new EventCategory
             {
                 CategoryName = dto.CategoryName,
-                Description = dto.Description,
+                Description = dto.Description ?? string.Empty,
                 Status = "Active"
             };
 

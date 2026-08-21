@@ -1,4 +1,5 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Notification;
+using EventParkingReservation.Models;
 using EventParkingReservation.Repositories.Interfaces;
 using EventParkingReservation.Services.Interfaces;
 
@@ -7,182 +8,150 @@ namespace EventParkingReservation.Services.Implementations
     public class NotificationService
         : INotificationService
     {
-        private readonly INotificationRepository _repository;
-        private readonly ICustomerRepository _customerRepository;
-
-
+        private readonly INotificationRepository
+            _repository;
 
         public NotificationService(
-            INotificationRepository repository,
-            ICustomerRepository customerRepository)
+            INotificationRepository repository)
         {
             _repository = repository;
-            _customerRepository = customerRepository;
         }
 
-
-
-        // Get all notifications
-        public async Task<IEnumerable<Notification>>
+        // GET ALL
+        public async Task<IEnumerable<NotificationResponseDto>>
             GetAllAsync()
         {
-            return await _repository.GetAllAsync();
+            var notifications =
+                await _repository.GetAllAsync();
+
+            return notifications
+                .Select(MapToResponse);
         }
 
+        // GET BY CUSTOMER
+        public async Task<IEnumerable<NotificationResponseDto>>
+            GetByCustomerIdAsync(int customerId)
+        {
+            var notifications =
+                await _repository
+                    .GetByCustomerIdAsync(customerId);
 
+            return notifications
+                .Select(MapToResponse);
+        }
 
-        // Get notification details
-        public async Task<Notification?>
+        // GET BY ID
+        public async Task<NotificationResponseDto?>
             GetByIdAsync(int id)
         {
-            return await _repository.GetByIdAsync(id);
+            var notification =
+                await _repository.GetByIdAsync(id);
+
+            if (notification == null)
+            {
+                return null;
+            }
+
+            return MapToResponse(notification);
         }
 
-
-
-        // Customer notifications
-        public async Task<IEnumerable<Notification>>
-            GetByCustomerAsync(
-                int customerId)
+        // CREATE
+        public async Task<NotificationResponseDto>
+            AddAsync(CreateNotificationDto dto)
         {
-
             bool customerExists =
-                await _customerRepository
-                .ExistsAsync(customerId);
-
+                await _repository
+                    .CustomerExistsAsync(
+                        dto.CustomerId);
 
             if (!customerExists)
             {
-                throw new Exception(
+                throw new InvalidOperationException(
                     "Customer not found");
             }
 
+            var notification =
+                new Notification
+                {
+                    CustomerId =
+                        dto.CustomerId,
 
-            return await _repository
-                .GetByCustomerAsync(customerId);
-        }
+                    Message =
+                        dto.Message.Trim(),
 
+                    Type =
+                        dto.Type.Trim(),
 
+                    IsRead = false,
 
-        // Create notification
-        public async Task AddAsync(
-            Notification notification)
-        {
-
-            bool customerExists =
-                await _customerRepository
-                .ExistsAsync(
-                    notification.CustomerId);
-
-
-            if (!customerExists)
-            {
-                throw new Exception(
-                    "Customer not found");
-            }
-
-
-
-            notification.IsRead = false;
-
-            notification.CreatedDate =
-                DateTime.Now;
-
+                    CreatedDate =
+                        DateTime.UtcNow
+                };
 
             await _repository
                 .AddAsync(notification);
+
+            return MapToResponse(notification);
         }
 
-
-
-        // Update notification
-        public async Task UpdateAsync(
-            Notification notification)
+        // MARK AS READ
+        public async Task MarkAsReadAsync(int id)
         {
+            var notification =
+                await _repository.GetByIdAsync(id);
+
+            if (notification == null)
+            {
+                throw new KeyNotFoundException(
+                    "Notification not found");
+            }
+
+            notification.IsRead = true;
+
             await _repository
                 .UpdateAsync(notification);
         }
 
-
-
-        // Mark single notification read
-        public async Task MarkAsReadAsync(
-            int notificationId)
-        {
-
-            bool exists =
-                await _repository
-                .ExistsAsync(notificationId);
-
-
-            if (!exists)
-            {
-                throw new Exception(
-                    "Notification not found");
-            }
-
-
-            await _repository
-                .MarkAsReadAsync(
-                    notificationId);
-        }
-
-
-
-        // Mark all notifications read
-        public async Task MarkAllAsReadAsync(
-            int customerId)
-        {
-
-            bool customerExists =
-                await _customerRepository
-                .ExistsAsync(customerId);
-
-
-            if (!customerExists)
-            {
-                throw new Exception(
-                    "Customer not found");
-            }
-
-
-            await _repository
-                .MarkAllAsReadAsync(
-                    customerId);
-        }
-
-
-
-        // Delete notification
-        public async Task DeleteAsync(
-            int id)
+        // DELETE
+        public async Task DeleteAsync(int id)
         {
             var notification =
-                await _repository
-                .GetByIdAsync(id);
-
+                await _repository.GetByIdAsync(id);
 
             if (notification == null)
             {
-                throw new Exception(
+                throw new KeyNotFoundException(
                     "Notification not found");
             }
-
 
             await _repository
                 .DeleteAsync(notification);
         }
 
-
-
-        // Unread count
-        public async Task<int>
-            GetUnreadCountAsync(
-                int customerId)
+        private static NotificationResponseDto
+            MapToResponse(
+                Notification notification)
         {
-            return await _repository
-                .GetUnreadCountAsync(
-                    customerId);
+            return new NotificationResponseDto
+            {
+                NotificationId =
+                    notification.NotificationId,
+
+                CustomerId =
+                    notification.CustomerId,
+
+                Message =
+                    notification.Message,
+
+                Type =
+                    notification.Type,
+
+                IsRead =
+                    notification.IsRead,
+
+                CreatedDate =
+                    notification.CreatedDate
+            };
         }
     }
 }

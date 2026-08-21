@@ -1,8 +1,7 @@
-using EventParkingReservation.Models;
+using EventParkingReservation.DTOs.ParkingSlot;
 using EventParkingReservation.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
 
 namespace EventParkingReservation.Controllers
 {
@@ -10,20 +9,13 @@ namespace EventParkingReservation.Controllers
     [ApiController]
     public class ParkingSlotController : ControllerBase
     {
-
         private readonly IParkingSlotService _service;
-
-
 
         public ParkingSlotController(
             IParkingSlotService service)
         {
             _service = service;
         }
-
-
-
-
 
         // GET: api/ParkingSlot
         [HttpGet]
@@ -32,287 +24,137 @@ namespace EventParkingReservation.Controllers
             var slots =
                 await _service.GetAllAsync();
 
-
             return Ok(slots);
         }
 
-
-
-
-
-        // GET: api/ParkingSlot/5
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(
-            int id)
+        // GET: api/ParkingSlot/1
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult>
+            GetById(int id)
         {
-
             var slot =
-                await _service
-                .GetByIdAsync(id);
-
-
+                await _service.GetByIdAsync(id);
 
             if (slot == null)
             {
                 return NotFound(new
                 {
                     message =
-                    "Parking slot not found"
+                        "Parking slot not found"
                 });
             }
-
-
 
             return Ok(slot);
         }
 
-
-
-
-
-        // GET:
-        // api/ParkingSlot/event/5
-        [HttpGet("event/{eventId}")]
+        // GET: api/ParkingSlot/event/1
+        [HttpGet("event/{eventId:int}")]
         public async Task<IActionResult>
-            GetByEvent(
-                int eventId)
+            GetByEvent(int eventId)
         {
-
             var slots =
                 await _service
-                .GetByEventAsync(eventId);
-
-
+                    .GetByEventIdAsync(eventId);
 
             return Ok(slots);
         }
 
-
-
-
-
-        // GET:
-        // api/ParkingSlot/available/5
-        [HttpGet("available/{eventId}")]
-        public async Task<IActionResult>
-            GetAvailableSlots(
-                int eventId)
-        {
-
-            var slots =
-                await _service
-                .GetAvailableSlotsAsync(
-                    eventId);
-
-
-
-            return Ok(slots);
-        }
-
-
-
-
-
-        // POST:
-        // api/ParkingSlot
+        // POST: api/ParkingSlot
         [HttpPost]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
-            Create(
-                ParkingSlot slot)
+            Create(CreateParkingSlotDto dto)
         {
-
-            await _service
-                .AddAsync(slot);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Parking slot created successfully"
-            });
+                var slot =
+                    await _service.AddAsync(dto);
+
+                return CreatedAtAction(
+                    nameof(GetById),
+                    new
+                    {
+                        id = slot.ParkingSlotId
+                    },
+                    slot);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
 
-
-
-
-
-        // POST:
-        // api/ParkingSlot/bulk
-        [HttpPost("bulk")]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult>
-            CreateMultiple(
-                IEnumerable<ParkingSlot> slots)
-        {
-
-            await _service
-                .AddRangeAsync(slots);
-
-
-
-            return Ok(new
-            {
-                message =
-                "Parking slots created successfully"
-            });
-        }
-
-
-
-
-
-        // PUT:
-        // api/ParkingSlot/5
-        [HttpPut("{id}")]
+        // PUT: api/ParkingSlot/1
+        [HttpPut("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
             Update(
                 int id,
-                ParkingSlot slot)
+                UpdateParkingSlotDto dto)
         {
-
-            if (id != slot.ParkingSlotId)
+            try
             {
-                return BadRequest(
-                    "Invalid parking slot id");
+                var slot =
+                    await _service
+                        .UpdateAsync(id, dto);
+
+                return Ok(new
+                {
+                    message =
+                        "Parking slot updated successfully",
+
+                    data = slot
+                });
             }
-
-
-
-            await _service
-                .UpdateAsync(slot);
-
-
-
-            return Ok(new
+            catch (KeyNotFoundException ex)
             {
-                message =
-                "Parking slot updated successfully"
-            });
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
 
-
-
-
-
-        // PUT:
-        // api/ParkingSlot/reserve/5
-        [HttpPut("reserve/{id}")]
-        public async Task<IActionResult>
-            Reserve(
-                int id)
-        {
-
-            await _service
-                .ReserveAsync(id);
-
-
-
-            return Ok(new
-            {
-                message =
-                "Parking slot reserved"
-            });
-        }
-
-
-
-
-
-        // PUT:
-        // api/ParkingSlot/release/5
-        [HttpPut("release/{id}")]
-        public async Task<IActionResult>
-            Release(
-                int id)
-        {
-
-            await _service
-                .ReleaseAsync(id);
-
-
-
-            return Ok(new
-            {
-                message =
-                "Parking slot released"
-            });
-        }
-
-
-
-
-
-        // GET:
-        // api/ParkingSlot/check/5
-        [HttpGet("check/{id}")]
-        public async Task<IActionResult>
-            CheckAvailability(
-                int id)
-        {
-
-            bool available =
-                await _service
-                .IsAvailableAsync(id);
-
-
-
-            return Ok(new
-            {
-                available
-            });
-        }
-
-
-
-
-
-        // GET:
-        // api/ParkingSlot/count/5
-        [HttpGet("count/{eventId}")]
-        public async Task<IActionResult>
-            CountAvailable(
-                int eventId)
-        {
-
-            int count =
-                await _service
-                .CountAvailableSlotsAsync(
-                    eventId);
-
-
-
-            return Ok(new
-            {
-                availableSlots = count
-            });
-        }
-
-
-
-
-
-        // DELETE:
-        // api/ParkingSlot/5
-        [HttpDelete("{id}")]
+        // DELETE: api/ParkingSlot/1
+        [HttpDelete("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult>
-            Delete(
-                int id)
+            Delete(int id)
         {
-
-            await _service
-                .DeleteAsync(id);
-
-
-
-            return Ok(new
+            try
             {
-                message =
-                "Parking slot deleted successfully"
-            });
+                await _service.DeleteAsync(id);
+
+                return Ok(new
+                {
+                    message =
+                        "Parking slot deleted successfully"
+                });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
     }
 }

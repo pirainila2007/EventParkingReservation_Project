@@ -4,28 +4,31 @@ namespace EventParkingReservation.Repositories.Interfaces
 {
     public interface ISeatRepository
     {
-        Task<IEnumerable<Seat>> GetAllAsync();
+        Task<IEnumerable<Seat>>
+            GetByEventIdAsync(int eventId);
 
-        Task<Seat?> GetByIdAsync(int id);
+        Task<Seat?>
+            GetByIdAsync(int seatId);
 
-        Task<IEnumerable<Seat>> GetByEventAsync(int eventId);
+        Task<Event?>
+            GetEventByIdAsync(int eventId);
 
-        Task<IEnumerable<Seat>> GetAvailableSeatsAsync(int eventId);
+        Task<bool>
+            SeatNumberExistsAsync(
+                int eventId,
+                string seatNumber,
+                int? excludeSeatId = null);
+
+        Task<int>
+            CountByEventAsync(int eventId);
+
+        Task<bool>
+            HasBookingsAsync(int seatId);
 
         Task AddAsync(Seat seat);
 
-        Task AddRangeAsync(IEnumerable<Seat> seats);
-
         Task UpdateAsync(Seat seat);
 
-        Task UpdateStatusAsync(int seatId, string status);
-
         Task DeleteAsync(Seat seat);
-
-        Task<bool> ExistsAsync(int seatId);
-
-        Task<bool> IsSeatAvailableAsync(int seatId);
-
-        Task<int> CountAvailableSeatsAsync(int eventId);
     }
 }

@@ -1,36 +1,26 @@
-using EventParkingReservation.Models;
+using EventParkingReservation.DTOs.ParkingSlot;
 
 namespace EventParkingReservation.Services.Interfaces
 {
     public interface IParkingSlotService
     {
-        Task<IEnumerable<ParkingSlot>> GetAllAsync();
+        Task<IEnumerable<ParkingSlotResponseDto>>
+            GetAllAsync();
 
-        Task<ParkingSlot?> GetByIdAsync(int id);
+        Task<IEnumerable<ParkingSlotResponseDto>>
+            GetByEventIdAsync(int eventId);
 
-        Task<IEnumerable<ParkingSlot>> GetByEventAsync(
-            int eventId);
+        Task<ParkingSlotResponseDto?>
+            GetByIdAsync(int id);
 
-        Task<IEnumerable<ParkingSlot>> GetAvailableSlotsAsync(
-            int eventId);
+        Task<ParkingSlotResponseDto>
+            AddAsync(CreateParkingSlotDto dto);
 
-        Task AddAsync(ParkingSlot slot);
-
-        Task AddRangeAsync(
-            IEnumerable<ParkingSlot> slots);
-
-        Task UpdateAsync(ParkingSlot slot);
-
-        Task ReserveAsync(int parkingSlotId);
-
-        Task ReleaseAsync(int parkingSlotId);
+        Task<ParkingSlotResponseDto>
+            UpdateAsync(
+                int id,
+                UpdateParkingSlotDto dto);
 
         Task DeleteAsync(int id);
-
-        Task<bool> IsAvailableAsync(
-            int parkingSlotId);
-
-        Task<int> CountAvailableSlotsAsync(
-            int eventId);
     }
 }

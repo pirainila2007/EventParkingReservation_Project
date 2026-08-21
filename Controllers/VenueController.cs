@@ -53,7 +53,7 @@ namespace EventParkingReservation.Controllers
                 VenueName = dto.VenueName,
                 Location = dto.Location,
                 Capacity = dto.Capacity,
-                Description = dto.Description,
+                Description = dto.Description ?? string.Empty,
                 Status = "Active"
             };
 

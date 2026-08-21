@@ -1,184 +1,190 @@
-﻿using EventParkingReservation.Models;
+﻿using EventParkingReservation.DTOs.Payment;
+using EventParkingReservation.Models;
 using EventParkingReservation.Repositories.Interfaces;
 using EventParkingReservation.Services.Interfaces;
 
 namespace EventParkingReservation.Services.Implementations
 {
-    public class PaymentService : IPaymentService
+    public class PaymentService
+        : IPaymentService
     {
         private readonly IPaymentRepository _repository;
-        private readonly IBookingRepository _bookingRepository;
-
-
 
         public PaymentService(
-            IPaymentRepository repository,
-            IBookingRepository bookingRepository)
+            IPaymentRepository repository)
         {
             _repository = repository;
-            _bookingRepository = bookingRepository;
         }
 
+        // ==========================================
+        // GET ALL
+        // ==========================================
 
-
-        // Get all payments
-        public async Task<IEnumerable<Payment>>
+        public async Task<IEnumerable<PaymentResponseDto>>
             GetAllAsync()
         {
-            return await _repository.GetAllAsync();
+            var payments =
+                await _repository.GetAllAsync();
+
+            return payments.Select(
+                MapToResponse);
         }
 
+        // ==========================================
+        // GET BY ID
+        // ==========================================
 
-
-        // Get payment details
-        public async Task<Payment?>
+        public async Task<PaymentResponseDto?>
             GetByIdAsync(int id)
         {
-            return await _repository.GetByIdAsync(id);
-        }
+            var payment =
+                await _repository
+                    .GetByIdAsync(id);
 
-
-
-        // Get booking payment
-        public async Task<Payment?>
-            GetByBookingIdAsync(
-                int bookingId)
-        {
-            return await _repository
-                .GetByBookingIdAsync(bookingId);
-        }
-
-
-
-        // Create payment
-        public async Task AddAsync(
-            Payment payment)
-        {
-
-            bool bookingExists =
-                await _bookingRepository
-                .ExistsAsync(payment.BookingId);
-
-
-            if (!bookingExists)
+            if (payment == null)
             {
-                throw new Exception(
+                return null;
+            }
+
+            return MapToResponse(payment);
+        }
+
+        // ==========================================
+        // CREATE PAYMENT
+        // ==========================================
+
+        public async Task<PaymentResponseDto>
+            AddAsync(CreatePaymentDto dto)
+        {
+            // Check booking exists
+            var booking =
+                await _repository
+                    .GetBookingByIdAsync(
+                        dto.BookingId);
+
+            if (booking == null)
+            {
+                throw new InvalidOperationException(
                     "Booking not found");
             }
 
+            // Check existing payment
+            var existingPayment =
+                await _repository
+                    .GetByBookingIdAsync(
+                        dto.BookingId);
 
+            if (existingPayment != null)
+            {
+                throw new InvalidOperationException(
+                    "Payment already exists for this booking");
+            }
 
-            payment.PaymentStatus = "Pending";
+            // Cannot pay cancelled booking
+            if (booking.Status
+                .Equals(
+                    "Cancelled",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(
+                    "Cancelled booking cannot be paid");
+            }
 
-            payment.PaymentDate =
-                DateTime.Now;
+            // Cannot pay expired booking
+            if (booking.Status
+                .Equals(
+                    "Expired",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(
+                    "Expired booking cannot be paid");
+            }
 
+            if (booking.TotalAmount <= 0)
+            {
+                throw new InvalidOperationException(
+                    "Invalid booking amount");
+            }
 
+            // Generate transaction id
+            string transactionId =
+                "TXN-" +
+                DateTime.UtcNow
+                    .ToString("yyyyMMddHHmmss") +
+                "-" +
+                Guid.NewGuid()
+                    .ToString("N")
+                    .Substring(0, 8)
+                    .ToUpperInvariant();
+
+            var payment = new Payment
+            {
+                BookingId =
+                    booking.BookingId,
+
+                // Amount comes from booking.
+                // User cannot manually change amount.
+                Amount =
+                    booking.TotalAmount,
+
+                PaymentMethod =
+                    dto.PaymentMethod.Trim(),
+
+                TransactionId =
+                    transactionId,
+
+                PaymentStatus =
+                    "Completed",
+
+                PaymentDate =
+                    DateTime.UtcNow
+            };
+
+            // Update booking after successful payment
+            booking.PaymentStatus = "Paid";
+
+            booking.Status = "Confirmed";
+
+            booking.HoldExpiresAt = null;
+
+            // Booking is already tracked by EF Core.
+            // SaveChanges inside AddAsync will save
+            // both Payment and Booking changes.
             await _repository.AddAsync(payment);
+
+            return MapToResponse(payment);
         }
 
+        // ==========================================
+        // MAP ENTITY TO RESPONSE DTO
+        // ==========================================
 
-
-        // Update payment
-        public async Task UpdateAsync(
-            Payment payment)
+        private static PaymentResponseDto
+            MapToResponse(Payment payment)
         {
-            await _repository.UpdateAsync(payment);
-        }
-
-
-
-        // Update status
-        public async Task UpdateStatusAsync(
-            int paymentId,
-            string status)
-        {
-
-            bool exists =
-                await _repository
-                .ExistsAsync(paymentId);
-
-
-            if (!exists)
+            return new PaymentResponseDto
             {
-                throw new Exception(
-                    "Payment not found");
-            }
+                PaymentId =
+                    payment.PaymentId,
 
+                BookingId =
+                    payment.BookingId,
 
-            await _repository
-                .UpdateStatusAsync(
-                    paymentId,
-                    status);
-        }
+                Amount =
+                    payment.Amount,
 
+                PaymentMethod =
+                    payment.PaymentMethod,
 
+                TransactionId =
+                    payment.TransactionId,
 
-        // Complete payment
-        public async Task CompleteAsync(
-            int paymentId)
-        {
+                PaymentStatus =
+                    payment.PaymentStatus,
 
-            bool exists =
-                await _repository
-                .ExistsAsync(paymentId);
-
-
-            if (!exists)
-            {
-                throw new Exception(
-                    "Payment not found");
-            }
-
-
-            await _repository
-                .CompleteAsync(paymentId);
-        }
-
-
-
-        // Refund payment
-        public async Task RefundAsync(
-            int paymentId)
-        {
-
-            bool exists =
-                await _repository
-                .ExistsAsync(paymentId);
-
-
-            if (!exists)
-            {
-                throw new Exception(
-                    "Payment not found");
-            }
-
-
-            await _repository
-                .RefundAsync(paymentId);
-        }
-
-
-
-        // Payment completed check
-        public async Task<bool>
-            IsPaymentCompletedAsync(
-                int bookingId)
-        {
-            return await _repository
-                .IsPaymentCompletedAsync(
-                    bookingId);
-        }
-
-
-
-        // Customer payment history
-        public async Task<IEnumerable<Payment>>
-            GetPaymentHistoryAsync(
-                int customerId)
-        {
-            return await _repository
-                .GetPaymentHistoryAsync(customerId);
+                PaymentDate =
+                    payment.PaymentDate
+            };
         }
     }
 }

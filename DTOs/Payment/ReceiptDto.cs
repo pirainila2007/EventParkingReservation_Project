@@ -1,12 +1,13 @@
-﻿public class RegisterDto
+﻿namespace EventParkingReservation.DTOs.Payment
 {
-    public string FullName { get; set; }
+    public class ReceiptDto
+    {
+        public string FullName { get; set; } = string.Empty;
 
-    public string Email { get; set; }
+        public string Email { get; set; } = string.Empty;
 
-    public string Phone { get; set; }
+        public string Phone { get; set; } = string.Empty;
 
-    public string Password { get; set; }
-
-    public string Role { get; set; } = "Customer";
+        public string Password { get; set; } = string.Empty;
+    }
 }
